@@ -181,7 +181,7 @@ _SelectionContext _createContext(ApiChange change) {
 
     return _SelectionContext(
       name: change.property.name,
-      kind: 'property',
+      kind: change.component.type == DocComponentType.variableType ? 'variable' : 'property',
       annotations: change.property.annotations,
       superTypes: propertySupertypes,
       enclosing: componentContext,
@@ -267,6 +267,8 @@ String _getComponentKind(DocComponentType type) {
       return 'typedef';
     case DocComponentType.extensionType:
       return 'extension';
+    case DocComponentType.variableType:
+      return 'variable';
     case DocComponentType.metaType:
       return 'meta';
   }

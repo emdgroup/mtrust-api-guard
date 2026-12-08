@@ -28,16 +28,20 @@ extension DocComponentApiChangesExt on DocComponent {
       changes.add(ComponentApiChange(component: this, operation: ApiChangeOperation.typeChange));
     }
 
-    compareAnnotations(
-      oldAnnotations: annotations,
-      newAnnotations: newComponent.annotations,
-      onRemoved: (a) => changes.add(
-        ComponentApiChange(component: this, operation: ApiChangeOperation.annotationRemoval, annotation: a),
-      ),
-      onAdded: (a) => changes.add(
-        ComponentApiChange(component: this, operation: ApiChangeOperation.annotationAddition, annotation: a),
-      ),
-    );
+    // A variable's annotations are compared on its single property, which
+    // carries the same ones, so they are not reported twice.
+    if (type != DocComponentType.variableType) {
+      compareAnnotations(
+        oldAnnotations: annotations,
+        newAnnotations: newComponent.annotations,
+        onRemoved: (a) => changes.add(
+          ComponentApiChange(component: this, operation: ApiChangeOperation.annotationRemoval, annotation: a),
+        ),
+        onAdded: (a) => changes.add(
+          ComponentApiChange(component: this, operation: ApiChangeOperation.annotationAddition, annotation: a),
+        ),
+      );
+    }
 
     final oldSuperClass = superClasses.firstOrNull;
     final newSuperClass = newComponent.superClasses.firstOrNull;

@@ -341,6 +341,9 @@ extension ApiChangeFormattingHelpers on List<ApiChange> {
     final type = first.runtimeType;
     final isPlural = length > 1;
     if (type == PropertyApiChange) {
+      if (first.component.type == DocComponentType.variableType) {
+        return isPlural ? 'Variables' : 'Variable';
+      }
       return isPlural ? 'Properties' : 'Property';
     }
     if (type == MethodApiChange) {
@@ -369,6 +372,8 @@ extension ApiChangeFormattingHelpers on List<ApiChange> {
           return isPlural ? 'Typedefs' : 'Typedef';
         case DocComponentType.functionType:
           return isPlural ? 'Functions' : 'Function';
+        case DocComponentType.variableType:
+          return isPlural ? 'Variables' : 'Variable';
         case DocComponentType.metaType:
           return isPlural ? 'Pubspecs' : 'Pubspec';
       }

@@ -127,7 +127,7 @@ api_guard:
 - **description** (optional): A human-readable description of why this override is in place.
 - **selection**: Criteria to select the API elements to apply the rule to:
   - `name_pattern`: Regex pattern matching the element name.
-  - `entity`: The type of element to match. One or more of: `class`, `mixin`, `enum`, `extension`, `method`, `function`, `property`, `constructor`, `parameter`, `typedef`.
+  - `entity`: The type of element to match. One or more of: `class`, `mixin`, `enum`, `extension`, `method`, `function`, `property`, `variable`, `constructor`, `parameter`, `typedef`.
   - `has_annotation`: List of annotation names (e.g. `deprecated`, `visibleForTesting`).
   - `subtype_of`: Matches if the element (or its parent) extends, implements, or mixes in any of the specified types. For parameters, matches if the parameter type is a subtype. For properties, matches if the property type is a subtype. For methods, matches if the return type is a subtype.
   - `from_package`: Matches if the element (or its parent) extends a class from the specified package.

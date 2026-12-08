@@ -53,6 +53,7 @@ const _$DocComponentTypeEnumMap = {
   DocComponentType.enumType: 'enum',
   DocComponentType.typedefType: 'typedef',
   DocComponentType.extensionType: 'extension',
+  DocComponentType.variableType: 'variable',
   DocComponentType.metaType: 'meta',
 };
 
