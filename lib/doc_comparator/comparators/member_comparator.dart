@@ -224,7 +224,12 @@ extension PropertyListApiChangesExt on List<DocProperty> {
       onMatched: (oldP, newP) {
         if (oldP.type != newP.type) {
           changes.add(
-            PropertyApiChange(component: component, property: oldP, operation: ApiChangeOperation.typeChange),
+            PropertyApiChange(
+              component: component,
+              property: oldP,
+              operation: ApiChangeOperation.typeChange,
+              newType: newP.type,
+            ),
           );
         }
 

@@ -327,11 +327,13 @@ class ComponentApiChange extends ApiChange {
 /// A change that belongs to a specific property of a component.
 class PropertyApiChange extends ApiChange {
   final DocProperty property;
+  final DocType? newType;
 
   PropertyApiChange({
     required super.component,
     required super.operation,
     required this.property,
+    this.newType,
     super.annotation,
     super.changedValue,
   }) : assert(_allowedOperations.contains(operation), 'Operation $operation not allowed for property changes'),
@@ -371,6 +373,19 @@ class PropertyApiChange extends ApiChange {
         return ApiChangeMagnitude.major;
       }
       return ApiChangeMagnitude.minor;
+    }
+
+    // A property without a setter is only read, so a narrower type breaks no
+    // reader. One that can be written breaks its writers whichever way the
+    // type moves. Getters carry neither modifier and count as writable.
+    final isReadOnly =
+        (property.features.contains('final') || property.features.contains('const')) &&
+        !property.features.contains('late');
+    if (operation == ApiChangeOperation.typeChange &&
+        isReadOnly &&
+        newType != null &&
+        property.type.canNarrowTo(newType!)) {
+      return super.getMagnitude().atMost(ApiChangeMagnitude.minor);
     }
 
     return super.getMagnitude();
@@ -432,6 +447,12 @@ class MethodApiChange extends ApiChange {
         return ApiChangeMagnitude.major;
       }
       return ApiChangeMagnitude.minor;
+    }
+
+    // Callers read the return value, so a narrower return type breaks none
+    // of them.
+    if (operation == ApiChangeOperation.typeChange && newType != null && method.returnType.canNarrowTo(newType!)) {
+      return super.getMagnitude().atMost(ApiChangeMagnitude.minor);
     }
 
     return super.getMagnitude();
