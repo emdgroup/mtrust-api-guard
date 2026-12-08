@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 
+import 'package:mtrust_api_guard/doc_generator/get_sdk_path.dart';
 import 'package:path/path.dart' as p;
 
 /// Ensures compiled binary and Flutter scaffold fixtures exist before integration tests run.
@@ -27,37 +28,8 @@ class TestBootstrap {
 
   /// Resolved Dart SDK path for compiled binary invocations.
   static String? get dartSdkPath {
-    _dartSdkPath ??= _resolveDartSdkPath();
+    _dartSdkPath ??= getSdkPath();
     return _dartSdkPath;
-  }
-
-  static String? _resolveDartSdkPath() {
-    final envSdk = Platform.environment['DART_SDK'];
-    if (envSdk != null && envSdk.isNotEmpty && Directory(envSdk).existsSync()) {
-      return p.normalize(envSdk);
-    }
-
-    try {
-      final result = Process.runSync(Platform.isWindows ? 'where' : 'which', ['dart'], runInShell: true);
-      if (result.exitCode != 0) {
-        return null;
-      }
-
-      final dartPath = result.stdout.toString().trim().split(RegExp(r'\r?\n')).first.trim();
-      if (dartPath.isEmpty) {
-        return null;
-      }
-
-      final binDir = p.dirname(dartPath);
-      final flutterCacheSdk = p.join(binDir, 'cache', 'dart-sdk');
-      if (Directory(flutterCacheSdk).existsSync()) {
-        return p.normalize(flutterCacheSdk);
-      }
-
-      return p.normalize(p.dirname(p.dirname(dartPath)));
-    } catch (_) {
-      return null;
-    }
   }
 
   /// Prepares compiled API Guard binary and Flutter scaffold fixtures.
