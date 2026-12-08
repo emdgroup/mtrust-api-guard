@@ -595,8 +595,11 @@ class ConstructorApiChange extends ApiChange {
   ApiChangeMagnitude getMagnitude() {
     if (_overriddenMagnitude != null) return _overriddenMagnitude!;
 
-    // Check privacy first - private constructors are always patch changes
-    if (constructor.name.startsWith('_')) {
+    // Check privacy first - private constructors are always patch changes,
+    // and so is any constructor of a private class: outside its library the
+    // class cannot be named, so nothing there calls the constructor, directly
+    // or through a subclass.
+    if (constructor.name.startsWith('_') || component.name.startsWith('_')) {
       return ApiChangeMagnitude.patch;
     }
 
@@ -632,6 +635,19 @@ class ConstructorParameterApiChange extends ParameterApiChange {
     super.newType,
     super.annotation,
   }) : super(parentName: constructor.name);
+
+  @override
+  ApiChangeMagnitude getMagnitude() {
+    if (_overriddenMagnitude != null) return _overriddenMagnitude!;
+
+    // A private class cannot be named outside its library, so no caller
+    // there passes its constructors anything.
+    if (component.name.startsWith('_')) {
+      return ApiChangeMagnitude.patch;
+    }
+
+    return super.getMagnitude();
+  }
 
   @override
   toString() {
