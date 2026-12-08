@@ -9,7 +9,7 @@ import 'package:mtrust_api_guard/models/doc_type.dart';
 ///
 /// This visitor extends [RecursiveElementVisitor2] to visit all elements in the
 /// AST recursively. It collects [DocComponent]s for classes, mixins, enums,
-/// type aliases, extensions, top-level functions and top-level variables.
+/// type aliases, named extensions, top-level functions and top-level variables.
 class DocVisitor extends RecursiveElementVisitor2<void> {
   final String filePath;
   final String? entryPoint;
@@ -103,11 +103,16 @@ class DocVisitor extends RecursiveElementVisitor2<void> {
   }
 
   /// Visits an extension element and extracts its documentation.
+  ///
+  /// An unnamed extension is visible only in the library that declares it, so
+  /// it is no part of the API and is left out.
   @override
   void visitExtensionElement(ExtensionElement element) {
+    final name = element.name;
+    if (name == null) return;
     components.add(
       DocComponent(
-        name: element.name ?? 'extension',
+        name: name,
         filePath: filePath,
         description: _getDescription(element),
         constructors: [],
