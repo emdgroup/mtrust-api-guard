@@ -1,3 +1,33 @@
+## 8.4.0
+Released on: 12/9/2026, changelog automatically generated.
+
+
+### Bug Fixes
+
+- record top-level variables and rate type changes by direction ([#47](issues/47)) ([f637e19](commit/f637e19))
+
+### API Changes
+
+#### ✨ Minor changes
+
+**`enum` DocComponentType** ([lib/models/doc_items.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v8.3.0..v8.4.0#diff-e861dc0986be85ff54e02c2da71f4efaaf4282de2bc415167fb3bdee08f74f6c))
+- ❇️ Property added: `variableType`
+
+**`class` DocType** ([lib/models/doc_type.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v8.3.0..v8.4.0#diff-552b78d831afb63b4e6dc56eee4088761698a93347afbedcf491d43e5d550fce))
+- ❇️ Method added: `canNarrowTo`
+
+**`class` PropertyApiChange** ([lib/doc_comparator/api_change.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v8.3.0..v8.4.0#diff-78145d8eef8e04a4fa58ee7fbd1fd879acfee7e8e4530553d5bd6c57800bef09))
+- ❇️ Param added in default constructor: `newType` (named, optional)
+- ❇️ Property added: `newType`
+
+#### 👀 Patch changes
+
+**`class` ConstructorParameterApiChange** ([lib/doc_comparator/api_change.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v8.3.0..v8.4.0#diff-78145d8eef8e04a4fa58ee7fbd1fd879acfee7e8e4530553d5bd6c57800bef09))
+- ➕ Method annotation added: `getMagnitude` (@override)
+
+**`class` DocType** ([lib/models/doc_type.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v8.3.0..v8.4.0#diff-552b78d831afb63b4e6dc56eee4088761698a93347afbedcf491d43e5d550fce))
+- ❇️ Property added: `_nonNullableName`
+
 ## 8.3.0
 Released on: 11/25/2026, changelog automatically generated.
 
