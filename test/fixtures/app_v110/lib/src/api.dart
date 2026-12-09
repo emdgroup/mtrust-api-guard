@@ -53,13 +53,21 @@ class Order {
   Order(this.orderId, this.total);
 }
 
+// Added top-level constant (should be detected as added)
+const double defaultDiscountPercentage = 10;
+
 // Add new top-level functions
 double calculateDiscount(double price, double percentage) {
   return price * (percentage / 100);
 }
 
 String formatUserInfo(String name, int age, {String? email}) {
-  return 'Name: $name, Age: $age, Email: ${email ?? "N/A"}';
+  return 'Name: ${name.capitalized}, Age: $age, Email: ${email ?? "N/A"}';
+}
+
+// Unnamed extension, only visible in this library (should not be reported)
+extension on String {
+  String get capitalized => isEmpty ? this : this[0].toUpperCase() + substring(1);
 }
 
 mixin TimestampMixin {
