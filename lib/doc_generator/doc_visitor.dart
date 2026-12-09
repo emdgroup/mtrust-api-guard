@@ -180,7 +180,7 @@ class DocVisitor extends RecursiveElementVisitor2<void> {
             name: name,
             type: _getDocType(element.type),
             description: _getDescription(declared),
-            features: [if (element.isFinal) "final", if (element.isConst) "const", if (element.isLate) "late"],
+            features: [if (_isFinal(element)) "final", if (element.isConst) "const", if (element.isLate) "late"],
             annotations: _getAnnotations(declared),
           ),
         ],
@@ -193,6 +193,11 @@ class DocVisitor extends RecursiveElementVisitor2<void> {
   }
 
   // Helpers
+
+  /// Whether a variable or field can't be assigned from outside. A getter
+  /// without a setter counts, so a field that turns into one shows `final`
+  /// added, and a final field that turns into a getter shows no change.
+  bool _isFinal(PropertyInducingElement e) => e.isFinal || (e.setter == null && !e.isConst);
 
   /// Extracts the documentation comment from an element.
   String _getDescription(dynamic element) {
@@ -271,7 +276,7 @@ class DocVisitor extends RecursiveElementVisitor2<void> {
             features: [
               if (e.isStatic) "static",
               if (e.isCovariant) "covariant",
-              if (e.isFinal) "final",
+              if (_isFinal(e)) "final",
               if (e.isConst) "const",
               if (e.isLate) "late",
             ],

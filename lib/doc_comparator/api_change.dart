@@ -377,7 +377,7 @@ class PropertyApiChange extends ApiChange {
 
     // A property without a setter is only read, so a narrower type breaks no
     // reader. One that can be written breaks its writers whichever way the
-    // type moves. Getters carry neither modifier and count as writable.
+    // type moves. A getter without a setter is recorded as final.
     final isReadOnly =
         (property.features.contains('final') || property.features.contains('const')) &&
         !property.features.contains('late');
