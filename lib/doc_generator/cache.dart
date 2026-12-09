@@ -4,6 +4,11 @@ import 'package:path/path.dart';
 class Cache {
   static const String _defaultCacheDir = "\$HOME/.mtrust_api_guard/cache";
 
+  /// Bump whenever the generator records an API differently, so a doc cached
+  /// by another version is generated again instead of compared against.
+  static const int _docVersion = 2;
+  static const String _apiFileSuffix = '_api_v$_docVersion.json';
+
   Directory get _cacheDir {
     // Check for environment variable first
     final envCacheDir = Platform.environment['MTRUST_API_GUARD_CACHE_DIR'];
@@ -41,7 +46,7 @@ class Cache {
   File getApiFileForRef(String repoPath, String ref, String dartRelativePath) {
     final repoCacheDir = getRepositoryCacheDir(repoPath);
     final sanitizedDartPath = _sanitizePath(dartRelativePath);
-    return File(join(repoCacheDir.path, '${ref}_${sanitizedDartPath}_api.json'));
+    return File(join(repoCacheDir.path, '${ref}_$sanitizedDartPath$_apiFileSuffix'));
   }
 
   /// Stores API documentation for a specific git ref and dart root
@@ -78,8 +83,8 @@ class Cache {
 
     return repoCacheDir
         .listSync()
-        .where((entity) => entity is File && entity.path.endsWith('_api.json'))
-        .map((file) => basename(file.path).replaceAll('_api.json', ''))
+        .where((entity) => entity is File && entity.path.endsWith(_apiFileSuffix))
+        .map((file) => basename(file.path).replaceAll(_apiFileSuffix, ''))
         .toList();
   }
 
