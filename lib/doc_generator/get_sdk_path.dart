@@ -51,7 +51,9 @@ String? _dartExecutableOnPath() {
       return null;
     }
 
-    return dartPath;
+    // Package managers put a symlink on PATH (Homebrew in /opt/homebrew/bin),
+    // and the SDK sits next to the file it points to, not next to the link.
+    return File(dartPath).resolveSymbolicLinksSync();
   } catch (_) {
     return null;
   }

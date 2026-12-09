@@ -9,7 +9,7 @@ import 'package:mtrust_api_guard/models/doc_type.dart';
 ///
 /// This visitor extends [RecursiveElementVisitor2] to visit all elements in the
 /// AST recursively. It collects [DocComponent]s for classes, mixins, enums,
-/// type aliases, extensions, and top-level functions.
+/// type aliases, named extensions, top-level functions and top-level variables.
 class DocVisitor extends RecursiveElementVisitor2<void> {
   final String filePath;
   final String? entryPoint;
@@ -103,11 +103,16 @@ class DocVisitor extends RecursiveElementVisitor2<void> {
   }
 
   /// Visits an extension element and extracts its documentation.
+  ///
+  /// An unnamed extension is visible only in the library that declares it, so
+  /// it is no part of the API and is left out.
   @override
   void visitExtensionElement(ExtensionElement element) {
+    final name = element.name;
+    if (name == null) return;
     components.add(
       DocComponent(
-        name: element.name ?? 'extension',
+        name: name,
         filePath: filePath,
         description: _getDescription(element),
         constructors: [],
@@ -151,7 +156,48 @@ class DocVisitor extends RecursiveElementVisitor2<void> {
     super.visitTopLevelFunctionElement(element);
   }
 
+  /// Visits a top-level variable and extracts its documentation.
+  ///
+  /// A top-level getter or setter is visited here as well, through the
+  /// variable the analyzer induces for it, so a variable that becomes a getter
+  /// is still the same component.
+  @override
+  void visitTopLevelVariableElement(TopLevelVariableElement element) {
+    // Null only in code that doesn't parse, such as `final = 1;`.
+    final name = element.name;
+    if (name == null) return;
+    // An induced variable has no documentation or metadata of its own: the
+    // accessor written in the source holds them.
+    final Element declared = element.isOriginGetterSetter ? (element.getter ?? element.setter)! : element;
+    components.add(
+      DocComponent(
+        name: name,
+        filePath: filePath,
+        description: _getDescription(declared),
+        constructors: [],
+        properties: [
+          DocProperty(
+            name: name,
+            type: _getDocType(element.type),
+            description: _getDescription(declared),
+            features: [if (_isFinal(element)) "final", if (element.isConst) "const", if (element.isLate) "late"],
+            annotations: _getAnnotations(declared),
+          ),
+        ],
+        methods: [],
+        type: DocComponentType.variableType,
+        annotations: _getAnnotations(declared),
+      ),
+    );
+    super.visitTopLevelVariableElement(element);
+  }
+
   // Helpers
+
+  /// Whether a variable or field can't be assigned from outside. A getter
+  /// without a setter counts, so a field that turns into one shows `final`
+  /// added, and a final field that turns into a getter shows no change.
+  bool _isFinal(PropertyInducingElement e) => e.isFinal || (e.setter == null && !e.isConst);
 
   /// Extracts the documentation comment from an element.
   String _getDescription(dynamic element) {
@@ -230,7 +276,7 @@ class DocVisitor extends RecursiveElementVisitor2<void> {
             features: [
               if (e.isStatic) "static",
               if (e.isCovariant) "covariant",
-              if (e.isFinal) "final",
+              if (_isFinal(e)) "final",
               if (e.isConst) "const",
               if (e.isLate) "late",
             ],

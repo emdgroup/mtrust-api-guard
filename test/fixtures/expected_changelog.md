@@ -52,7 +52,7 @@
 **`class` User** ([lib/src/api.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v0.1.0..v1.0.0#diff-c816f176d594247f8735cee6e4679acac26e0c901ad6d693562f1f173244fd54))
 - ⚠️ Param became required in default constructor: `_internalId` (named, optional)
 - 🔢 Param became positional in default constructor: `_internalId` (named, optional)
-- ❇️ Modifier `final` added to property: `email`
+- ❇️ Modifier `final` added to properties: `email`, `phone`
 - ❌ Method removed: `updateEmail`
 - 🔄 Method type changed: `updatePhone` (`void` → `bool`)
 - 🔢 Params reordered in method `updatePhone`: `phone` (positional, required), `mobilePhone` (positional, required)
@@ -106,6 +106,7 @@
 - ❇️ Param added in method `updatePhone`: `notifyUserViaEmail` (named, optional, default: false)
 
 **`function` calculateDiscount** ([lib/src/api.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v0.1.0..v1.0.0#diff-c816f176d594247f8735cee6e4679acac26e0c901ad6d693562f1f173244fd54))
+- 🔄 Param type changed in function `calculateDiscount`: `percentage` (`double` → `double?`, widened)
 - ❇️ Param added in function `calculateDiscount`: `roundUp` (named, optional, default: false)
 
 #### 👀 Patch changes
@@ -117,6 +118,8 @@
 **`mixin` TimestampMixin** ([lib/src/api.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v0.1.0..v1.0.0#diff-c816f176d594247f8735cee6e4679acac26e0c901ad6d693562f1f173244fd54))
 - ❌ Property removed: `createdAt`
 
+**`class` User** ([lib/src/api.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v0.1.0..v1.0.0#diff-c816f176d594247f8735cee6e4679acac26e0c901ad6d693562f1f173244fd54))
+- ❇️ Property added: `_phone`
 
 ## 0.1.0
 
@@ -180,6 +183,9 @@
 
 **`function` calculateDiscount** ([lib/src/api.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v0.0.2..v0.1.0#diff-c816f176d594247f8735cee6e4679acac26e0c901ad6d693562f1f173244fd54))
 - ❇️ Function added: `calculateDiscount`
+
+**`variable` defaultDiscountPercentage** ([lib/src/api.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v0.0.2..v0.1.0#diff-c816f176d594247f8735cee6e4679acac26e0c901ad6d693562f1f173244fd54))
+- ❇️ Variable added: `defaultDiscountPercentage`
 
 **`function` formatUserInfo** ([lib/src/api.dart](https://github.com/emdgroup/mtrust-api-guard/compare/v0.0.2..v0.1.0#diff-c816f176d594247f8735cee6e4679acac26e0c901ad6d693562f1f173244fd54))
 - ❇️ Function added: `formatUserInfo`

@@ -9,7 +9,7 @@ class User {
   final int age;
   final String _internalId;
   final String? email; // changed: Property became final
-  String? phone;
+  String? _phone;
   String? mobilePhone; // new property (should be detected as added)
 
   // Changed constructor: added required _internalId, phone is now optional named
@@ -19,9 +19,12 @@ class User {
     this.age,
     this._internalId, {
     this.email,
-    this.phone,
+    String? phone,
     this.mobilePhone,
-  });
+  }) : _phone = phone;
+
+  // Changed: phone became read-only, only updatePhone sets it
+  String? get phone => _phone;
 
   // Changed factory constructor: added optional fallback parameters
   User.fromJson(
@@ -39,7 +42,7 @@ class User {
     String phone, {
     bool notifyUserViaEmail = false,
   }) {
-    this.phone = phone;
+    _phone = phone;
     this.mobilePhone = mobilePhone;
     return true;
   }
@@ -53,16 +56,20 @@ class Order {
   Order(this.orderId, this.total);
 }
 
-// Change top-level function: added optional named param 'roundUp' with default value false
-double calculateDiscount(double price, double percentage, {bool roundUp = false}) {
-  double discount = price * (percentage / 100);
+// Change top-level function: added optional named param 'roundUp' with default value false,
+// and percentage accepts null to fall back to the default
+double calculateDiscount(double price, double? percentage, {bool roundUp = false}) {
+  double discount = price * ((percentage ?? defaultDiscountPercentage) / 100);
   if (roundUp) {
     return discount.ceilToDouble();
   }
   return discount;
 }
 
-// Remove 'formatUserInfo' top-level function
+// Kept top-level constant
+const double defaultDiscountPercentage = 10;
+
+// Remove 'formatUserInfo' top-level function, and the unnamed extension only it used
 
 mixin TimestampMixin {
   // Removed createdAt

@@ -504,7 +504,9 @@
             "isNullable": false
           },
           "description": "",
-          "features": [],
+          "features": [
+            "final"
+          ],
           "annotations": []
         }
       ],

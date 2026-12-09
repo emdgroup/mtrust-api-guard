@@ -16,6 +16,8 @@ enum DocComponentType {
   typedefType,
   @JsonValue('extension')
   extensionType,
+  @JsonValue('variable')
+  variableType,
   @JsonValue('meta')
   metaType,
 }
